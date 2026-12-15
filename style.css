@@ -508,6 +508,15 @@ textarea.outline-input {
     text-transform: uppercase;
 }
 
+/* El texto dentro de los botones no hereda el estilo de etiqueta de formulario */
+.contact-section-container button label {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+}
+
 /* Títulos de sección */
 .subtitle-padding {
     max-width: var(--container);
@@ -701,5 +710,73 @@ textarea.outline-input {
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
+    }
+}
+
+/* Subtítulo de grupo de proyectos */
+.group-title {
+    margin-top: calc(var(--u) * 2);
+    padding-bottom: var(--u);
+    color: var(--text-dim);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+}
+
+.group-title::before {
+    content: "// ";
+    color: var(--accent);
+}
+
+/* Tarjeta alterna (zig-zag): la imagen va a la izquierda */
+.dynamic-card.alternate {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+/* La imagen conserva su proporción en vez de estirarse a la altura de la tarjeta */
+.dynamic-card.alternate img.project-video {
+    height: auto;
+    align-self: center;
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.narrow-gap-sm {
+    gap: var(--u);
+}
+
+/* Listas técnicas con viñeta en forma de guion */
+.list-title {
+    color: var(--text);
+    font-size: var(--fs-small);
+    font-weight: 600;
+}
+
+.spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 0.75);
+}
+
+.spec-list li {
+    position: relative;
+    padding-left: calc(var(--u) * 2.5);
+}
+
+.spec-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .dynamic-card.alternate {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
