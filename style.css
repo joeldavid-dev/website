@@ -1,22 +1,15 @@
-/* Carga de tipografías personalizadas. */
-@font-face {
-    font-family: majorMono;
-    src: url(./assets/fonts/MajorMonoDisplay-Regular.ttf);
-}
+/*
+ * Estilo "Engineering Blueprint Schematic" (ver design.md).
+ * Fondo azul oscuro, cuadrícula de dibujo técnico, tipografía monoespaciada,
+ * esquinas rectas y movimiento mínimo (solo transiciones de color de 150ms).
+ * La hoja anterior se conserva en style.deprecated.css.
+ */
 
-@font-face {
-    font-family: inter;
-    src: url(./assets/fonts/Inter-VariableFont.ttf);
-}
-
+/* Tipografías */
 @font-face {
     font-family: jetBrainsMono;
     src: url(./assets/fonts/JetBrainsMono-VariableFont.ttf);
-}
-
-@font-face {
-    font-family: nunitoSans;
-    src: url(./assets/fonts/NunitoSans-VariableFont.ttf);
+    font-weight: 100 800;
 }
 
 @font-face {
@@ -24,113 +17,160 @@
     src: url(./assets/fonts/VarelaRound-Regular.ttf);
 }
 
-/* Definición de constantes */
+/* Tokens de diseño */
 :root {
-    --light: rgb(245, 245, 245);
-    --light_overlay_ui: rgba(245, 245, 245, 0.7);
-    --dark: rgb(20, 20, 50);
-    --dark_overlay_ui: rgba(10, 10, 10, 0.8);
-    --neutral_grey: rgb(130, 130, 130);
-    --light_gray: rgba(0, 0, 0, 0.15);
-    --dark_gray: rgba(255, 255, 255, 0.15);
-    --warning_red: rgb(150, 0, 0);
+    color-scheme: dark;
 
-    --deep-dark: rgb(0, 0, 10);
-    --accent_color_light: rgb(0, 219, 172);
-    --accent_color_dark: rgb(0, 60, 88);
+    /* Paleta */
+    --bg: #0b1623;
+    --bg-panel: #0e1c2b;
+    --text: #f0f0f0;
+    --text-dim: #8b9bb4;
+    --accent: #ff9f30;
+    --accent-hover: #eb922c;
+    /* 8% más oscuro */
+    --grid-line: #1c2b3a;
+    --line: #2b4157;
+    /* trazo de componentes, más visible que la cuadrícula */
+    --success: #00ff9d;
+    --warning: #ff9f30;
+    --error: #ff5c5c;
 
-    --app_contrast_light: rgb(200, 200, 200);
-    --app_contrast_dark: rgb(189, 21, 21);
+    /* Tipografía */
+    --font: jetBrainsMono, ui-monospace, monospace;
+    --fs-hero: clamp(2.5rem, 5vw, 4rem);
+    --fs-h1: 2.25rem;
+    --fs-h2: 1.5rem;
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
 
-    /* Colores del fondo */
-    --background_color1: rgb(255, 255, 255);
-    --background_color2: rgb(0, 107, 93);
+    /* Espaciado (unidad base 8px) */
+    --u: 0.5rem;
+    --container: 1280px;
+    --gutter: 1.5rem;
+    --section-gap: clamp(4rem, 8vw, 8rem);
 
-    /* Tiempos de animación */
-    --fast-animation: 0.2s;
-    --normal-animation: 0.3s;
+    /* Movimiento */
+    --transition: 150ms ease;
 
-    /* Colores de las tarjetas */
-    --color1: rgb(30, 35, 40);
-    --color2: rgb(50, 20, 75);
-    --color3: rgb(0, 100, 255);
-    --color4: rgb(0, 255, 150);
-    --color5: rgb(0, 175, 60);
-    --color6: rgb(250, 190, 0);
-    --color7: rgb(215, 60, 15);
-    --color8: rgb(220, 0, 50);
-    --color9: rgb(230, 10, 20);
-    --color10: rgb(150, 0, 0);
-
-    /* Valores de margen y padding */
-    --big-margin: 100px;
-    --big-margin-movile: 60px;
-    --normal-margin: 60px;
-    --normal-margin-movile: 30px;
-    --narrow-margin: 30px;
-    --narrow-margin-movile: 15px;
-    --minimal-margin: 10px;
-    --minimal-margin-movile: 5px;
-
-    --transparent-btn-margin: 4px;
-    --nano-margin: 5px;
-
-    /* Valores de redondeo */
-    --normal-radius: 18px;
-
-    /* Redondeo exterior de un contenedor con margen minimo y elemento hijo minimo. */
-    --external-radius: calc(var(--minimal-radius) + var(--minimal-margin));
-    /* Redondeo exterior de un contenedor con margen estrecho y elemento hijo minimo. */
-    --external-radius-2: calc(var(--minimal-radius) + var(--narrow-margin));
-    /* Redondeo exterior de un contenedor con margen normal y elemento hijo minimo. */
-    --external-radius-3: calc(var(--minimal-radius) + var(--normal-margin));
-    /* Redondeo exterior de un contenedor con margen nano y elemento hijo normal. */
-    --external-radius-4: calc(var(--normal-radius) + var(--nano-margin));
+    /* Capas */
+    --z-base: 0;
+    --z-nav: 100;
+    --z-overlay: 200;
+    --z-modal: 300;
+    --z-toast: 500;
 }
 
-/* Reinicia el diseño de la página. */
-* {
+/* Reinicio */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     border: 0;
+    box-sizing: border-box;
     font-size: 100%;
     vertical-align: baseline;
 }
 
-/* Estilos generales para la página web en modo claro */
+html {
+    background-color: var(--bg);
+    scroll-behavior: auto;
+}
+
 body {
-    background-color: var(--light_overlay_ui);
-    font-family: inter, system-ui;
-    color: var(--dark);
+    min-height: 100dvh;
+    /* sin fondo propio: taparía la cuadrícula (z-index negativo); el color base está en html */
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.6;
+    counter-reset: section;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 h1 {
-    font-size: 40px;
+    font-size: var(--fs-hero);
 }
 
 h2 {
-    font-size: 30px;
+    font-size: var(--fs-h1);
+    counter-increment: section;
+}
+
+/* Numeración técnica de secciones: "01 / Proyectos" */
+h2::before {
+    content: counter(section, decimal-leading-zero) " / ";
+    color: var(--accent);
+    font-weight: 400;
 }
 
 h3 {
-    font-size: 20px;
+    font-size: var(--fs-h2);
 }
 
 p {
-    line-height: 1.5;
+    max-width: 72ch;
 }
 
-/* Estilos primitivos que se repiten. */
+a {
+    color: inherit;
+}
+
+label {
+    cursor: inherit;
+}
+
+/* Fondo: cuadrícula de dibujo técnico (estática) */
+.animated-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(rgba(28, 43, 58, 0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 43, 58, 0.6) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(11, 22, 35, 0.6) 100%);
+    pointer-events: none;
+}
+
+/* Utilidades */
 .mayus {
     text-transform: uppercase;
 }
 
 .large-text {
-    font-size: 20px;
+    font-size: 1.125rem;
+    color: var(--text-dim);
 }
 
 .nano-text {
-    font-size: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
 }
 
 .horizontal-flex {
@@ -144,13 +184,14 @@ p {
 
 .horizontal-elem-area {
     display: flex;
-    gap: var(--minimal-margin);
+    flex-wrap: wrap;
+    gap: calc(var(--u) * 1.5);
 }
 
 .vertical-elem-area {
     display: flex;
     flex-direction: column;
-    gap: var(--minimal-margin);
+    gap: calc(var(--u) * 2);
 }
 
 .center {
@@ -161,45 +202,41 @@ p {
     justify-content: space-between;
 }
 
-.normal-padding {
-    padding: var(--normal-margin);
+.reverse {
+    flex-direction: row-reverse;
 }
 
-.narrow-padding {
-    padding: var(--narrow-margin);
-}
-
-.nano-padding {
-    padding: var(--nano-margin) 15px var(--nano-margin) 15px;
-}
-
-.subtitle-padding {
-    padding: var(--normal-margin);
-}
-
-.big-gap {
-    gap: var(--big-margin);
+.flex-grow {
+    flex-grow: 1;
 }
 
 .narrow-gap {
-    gap: var(--narrow-margin);
+    gap: calc(var(--u) * 3);
+}
+
+.big-gap {
+    gap: calc(var(--u) * 6);
+}
+
+.narrow-padding {
+    padding: calc(var(--u) * 2.5);
+}
+
+.nano-padding {
+    padding: calc(var(--u) * 0.5) calc(var(--u) * 1.25);
 }
 
 .rounded {
-    border-radius: var(--normal-radius);
-}
-
-.mayorMono {
-    font-family: majorMono, monospace;
+    border-radius: 0;
 }
 
 .JetBrainsMono {
-    font-family: jetBrainsMono, monospace;
+    font-family: var(--font);
 }
 
-/* Hacer que el elemento dentro del flex se expanta para ocupar todo el espacio disponible. */
-.flex-grow {
-    flex-grow: 1;
+.blur {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .visible-on-mobile {
@@ -210,107 +247,52 @@ p {
     display: block;
 }
 
-.reverse {
-    flex-direction: row-reverse;
-}
-
-/* Elementos */
-.btn {
-    display: block;
-    padding: 5px 10px;
-    color: #3a3a3a;
-    text-decoration: none;
-    font-size: 12px;
-    border-radius: 15px;
-    border: solid 1px #3a3a3a;
-    margin: 5px;
-    transition: var(--normal-animation);
-}
-
-.btn:hover {
-    color: #f1f1f1;
-    background: #ff2828;
-    border-color: #ff2828;
-}
-
-.narrow-margin {
-    margin: 5px;
-}
-
-.normal-margin {
-    margin: 20px;
-}
-
-.blur {
-    backdrop-filter: blur(10px);
-}
-
-/* Head. Es la barra que siempre permanece arriba. */
-.animated-background {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-    --x: calc(var(--posX, 0) * 1px);
-    --y: calc(var(--posY, 0) * 1px);
-    background-image:
-        radial-gradient(100% 100% at calc(0% + var(--x)) calc(0% + var(--y)), var(--background_color1), var(--background_color2)),
-        radial-gradient(100% 100% at calc(100% - var(--x)) calc(100% - var(--y)), var(--background_color2), var(--background_color1));
-    background-blend-mode: overlay, normal;
-}
-
-.background-overlay {
-    background: var(--light_overlay_ui);
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
-
+/* Navegación */
 .topbar {
     position: sticky;
-    top: 5px;
-    width: min-content;
+    top: 0;
+    z-index: var(--z-nav);
     display: flex;
-    gap: var(--minimal-margin);
-    /* el texto no se wrapea. */
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--u);
+    padding: var(--u) max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+    background-color: rgba(11, 22, 35, 0.92);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-small);
     white-space: nowrap;
-    border-radius: 50px;
-    background-color: var(--light_overlay_ui);
-    font-size: 14px;
-    margin: auto;
+}
+
+/* Marca a la izquierda, estilo cajetín de plano */
+.topbar::before {
+    content: "JDC // PORTFOLIO";
+    margin-right: auto;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
 }
 
 .topbar-button {
     display: inline-flex;
-    /* mejor que flex para inline elements */
     align-items: center;
-    justify-content: center;
-
-    padding: 6px 14px;
-    /* un poco más cómodo que 2px */
-    border-radius: 30px;
-    gap: var(--minimal-margin);
-    text-decoration: none;
-    /* quita el subrayado */
-    color: var(--dark);
+    gap: var(--u);
+    padding: var(--u) calc(var(--u) * 1.5);
+    color: var(--text-dim);
     font: inherit;
-
-    background-color: transparent;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: transparent;
     border: none;
-    /* importante para igualar con button */
-
+    border-bottom: 2px solid transparent;
     cursor: pointer;
-    /* esto hace que se sienta como botón */
-
-    transition: all var(--normal-animation) ease;
+    transition: color var(--transition), border-color var(--transition);
 }
 
 .topbar-button:hover {
-    background: var(--accent_color_dark);
-    color: var(--light);
+    color: var(--text);
+    border-bottom-color: var(--accent);
 }
 
 .topbar-button:focus {
@@ -318,308 +300,392 @@ p {
 }
 
 .topbar-button:focus-visible {
-    outline: 2px solid #aaa;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
+/* Hero: texto a la izquierda, esquema técnico a la derecha */
 .about-section {
-    padding: 20dvh var(--normal-margin) 20dvh var(--normal-margin);
-    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    /* filas flexibles arriba y abajo: el texto queda centrado y la figura no estira las filas */
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: calc(var(--u) * 8);
+    min-height: calc(100dvh - 3.5rem);
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--section-gap) var(--gutter);
+}
+
+.about-section>* {
+    grid-column: 1;
+    justify-self: start;
+}
+
+.about-section>:nth-child(1) {
+    grid-row: 2;
+}
+
+.about-section>:nth-child(2) {
+    grid-row: 3;
+}
+
+.about-section>:nth-child(3) {
+    grid-row: 4;
+}
+
+/* Figura decorativa: diana con cotas, en trazo de plano */
+.about-section::after {
+    content: "FIG. 01 — SCHEMATIC";
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    aspect-ratio: 1;
     display: flex;
-    flex-direction: column;
-    max-width: 600px;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: calc(var(--u) * 1.5);
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    border: 1px solid var(--line);
+    background-image:
+        radial-gradient(circle, transparent 0 22%, var(--line) 22% calc(22% + 1px), transparent calc(22% + 1px)),
+        radial-gradient(circle, transparent 0 38%, var(--accent) 38% calc(38% + 1px), transparent calc(38% + 1px)),
+        radial-gradient(circle, transparent 0 46%, var(--line) 46% calc(46% + 1px), transparent calc(46% + 1px)),
+        linear-gradient(var(--line), var(--line)),
+        linear-gradient(var(--line), var(--line)),
+        repeating-linear-gradient(90deg, var(--text-dim) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(0deg, var(--text-dim) 0 1px, transparent 1px 16px);
+    background-size:
+        100% 100%, 100% 100%, 100% 100%,
+        100% 1px, 1px 100%,
+        100% 8px, 8px 100%;
+    background-position:
+        center, center, center,
+        center, center,
+        top left, top left;
+    background-repeat: no-repeat;
 }
 
 .profile-picture {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
+    width: 88px;
+    height: 88px;
     object-fit: cover;
+    border: 1px solid var(--line);
+    padding: 4px;
+    background: var(--bg-panel);
+    filter: grayscale(0.2);
 }
 
+/* Indicador de disponibilidad */
 .positive-suggestion {
-    background-color: rgb(7, 75, 41);
-    color: rgb(198, 255, 226);
-    width: min-content;
-    white-space: nowrap;
-    padding: 5px 10px;
-    border-radius: 15px;
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--u);
+    width: max-content;
+    padding: calc(var(--u) * 0.5) calc(var(--u) * 1.25);
+    color: var(--success);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0, 255, 157, 0.4);
+    background: rgba(0, 255, 157, 0.06);
 }
 
-.outline-button {
+.positive-suggestion::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--success);
+}
+
+/* Botones */
+.outline-button,
+.solid-button,
+.solid-button-white {
     display: inline-flex;
-    /* mejor que flex para inline elements */
     align-items: center;
     justify-content: center;
-
-    padding: 6px 14px;
-    /* un poco más cómodo que 2px */
-    border-radius: 30px;
-    gap: var(--minimal-margin);
-    text-decoration: none;
-    /* quita el subrayado */
-    color: var(--dark);
+    gap: var(--u);
+    padding: 12px calc(var(--u) * 2.5);
     font: inherit;
-
-    background-color: transparent;
-    border: 2px solid var(--accent_color_dark);
-    /* importante para igualar con button */
-
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 0;
     cursor: pointer;
-    /* esto hace que se sienta como botón */
+    transition: color var(--transition), background-color var(--transition),
+        border-color var(--transition), box-shadow var(--transition);
+}
 
-    transition: all var(--normal-animation) ease;
+/* Fantasma / secundario */
+.outline-button {
+    color: var(--text);
+    background: transparent;
+    border: 1.5px solid var(--text-dim);
 }
 
 .outline-button:hover {
-    background: var(--accent_color_dark);
-    color: var(--light);
-    border: 2px solid var(--accent_color_dark);
+    background: rgba(139, 155, 180, 0.12);
+    border-color: var(--text);
 }
 
-.outline-button:focus {
-    outline: none;
-}
-
-.outline-button:focus-visible {
-    outline: 2px solid #aaa;
-}
-
-.outline-input {
-    padding: 6px 14px;
-    border-radius: 30px;
-    gap: var(--minimal-margin);
-    text-decoration: none;
-    /* quita el subrayado */
-    color: var(--dark);
-    font: inherit;
-
-    background-color: transparent;
-    border: 2px solid var(--accent_color_dark);
-    /* importante para igualar con button */
-
-    transition: all var(--normal-animation) ease;
-}
-
-.outline-input:focus {
-    outline: none;
-    background-color: var(--accent_color_dark);
-    color: var(--light);
-}
-
-.solid-button {
-    display: inline-flex;
-    /* mejor que flex para inline elements */
-    align-items: center;
-    justify-content: center;
-
-    padding: 6px 14px;
-    /* un poco más cómodo que 2px */
-    border-radius: 30px;
-    gap: var(--minimal-margin);
-    text-decoration: none;
-    /* quita el subrayado */
-    color: var(--light);
-    font: inherit;
-
-    background-color: var(--accent_color_dark);
-    border: none;
-    /* importante para igualar con button */
-
-    cursor: pointer;
-    /* esto hace que se sienta como botón */
-
-    transition: all var(--normal-animation) ease;
-}
-
-.solid-button:hover {
-    background: var(--light);
-    color: var(--dark);
-}
-
-.solid-button:focus {
-    outline: none;
-}
-
-.solid-button:focus-visible {
-    outline: 2px solid #aaa;
-}
-
+/* Primario: relleno con acento */
+.solid-button,
 .solid-button-white {
-    display: inline-flex;
-    /* mejor que flex para inline elements */
-    align-items: center;
-    justify-content: center;
-
-    padding: 6px 14px;
-    /* un poco más cómodo que 2px */
-    border-radius: 30px;
-    gap: var(--minimal-margin);
-    text-decoration: none;
-    /* quita el subrayado */
-    color: var(--light);
-    font: inherit;
-
-    background-color: var(--dark_gray);
-    border: none;
-    /* importante para igualar con button */
-
-    cursor: pointer;
-    /* esto hace que se sienta como botón */
-
-    transition: all var(--normal-animation) ease;
+    color: var(--bg);
+    background: var(--accent);
+    border: 1.5px solid var(--accent);
 }
 
+.solid-button:hover,
 .solid-button-white:hover {
-    background: var(--light);
-    color: var(--dark);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
+.outline-button:active,
+.solid-button:active,
+.solid-button-white:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.outline-button:focus,
+.solid-button:focus,
 .solid-button-white:focus {
     outline: none;
 }
 
+.outline-button:focus-visible,
+.solid-button:focus-visible,
 .solid-button-white:focus-visible {
-    outline: 2px solid #aaa;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-.outline-label {
-    display: inline-flex;
-    /* mejor que flex para inline elements */
-    align-items: center;
-    justify-content: center;
-    border-radius: 30px;
-    gap: var(--minimal-margin);
-    text-decoration: none;
-    /* quita el subrayado */
+/* Campos de formulario */
+.outline-input {
+    width: 100%;
+    padding: 12px calc(var(--u) * 1.5);
+    color: var(--text);
     font: inherit;
-
-    background-color: transparent;
-    border: 2px solid var(--neutral_grey);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    transition: border-color var(--transition);
 }
 
-.section-icon {
-    font-size: 30px;
+.outline-input:hover {
+    border-color: var(--text-dim);
+}
+
+.outline-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-color: var(--accent);
+}
+
+.outline-input:user-invalid {
+    border-color: var(--error);
+}
+
+textarea.outline-input {
+    resize: vertical;
+    min-height: 8rem;
+}
+
+.contact-section-container label,
+.vertical-elem-area>label {
+    color: var(--text-dim);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Títulos de sección */
+.subtitle-padding {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--section-gap) var(--gutter) calc(var(--u) * 4);
+}
+
+/* Bloque de proyectos */
+.section-dark {
+    position: relative;
+    background-color: rgba(14, 28, 43, 0.9);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: calc(var(--u) * 8) var(--gutter);
+}
+
+/* Regla graduada en el borde superior */
+.section-dark::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background-image:
+        repeating-linear-gradient(90deg, var(--text-dim) 0 1px, transparent 1px 80px),
+        repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 16px);
+    background-size: 100% 10px, 100% 5px;
+    background-repeat: no-repeat;
+    opacity: 0.8;
 }
 
 .section-container {
     display: flex;
     flex-direction: column;
-    max-width: 70dvw;
-    margin: auto;
-}
-
-.project-card {
-    border-radius: var(--normal-radius);
-    background-color: var(--color1);
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.card-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
+    max-width: var(--container);
+    margin: 0 auto;
 }
 
 .codaby-logo {
-    width: 35px;
-    height: 35px;
-    object-fit: cover;
-    color: white;
+    width: 32px;
+    height: 32px;
+    color: var(--text);
 }
 
 .codaby-text {
-    font-family: VarelaRound, system-ui;
-    font-size: 35px;
+    font-family: varelaRound, var(--font);
+    font-size: 2rem;
 }
 
-.section-dark {
-    background-color: var(--deep-dark);
-    color: white;
-    padding: var(--big-margin) var(--normal-margin);
-    margin: auto;
+/* Tarjeta de proyecto: fila texto + vídeo */
+.dynamic-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: calc(var(--u) * 4);
+    padding: calc(var(--u) * 3);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Marcas de esquina tipo registro */
+.dynamic-card::before,
+.dynamic-card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.dynamic-card::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+}
+
+.dynamic-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+}
+
+/* Etiqueta de tecnología (JavaScript) */
+.dynamic-card .nano-padding {
+    align-items: center;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    gap: var(--u);
 }
 
 .gray {
-    background-color: var(--dark_gray);
-}
-
-.dynamic-card {
-    overflow: hidden;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    color: var(--text-dim);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
 }
 
 .project-video {
-    /* Que el video se ajuste a su contenedor*/
-    width: 45dvw;
-    /* Ajusta el video sin deformarlo */
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
     object-fit: cover;
-    border-radius: var(--normal-radius);
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
 }
 
+/* Contacto */
 .contact-section-container {
-    padding: 0 var(--normal-margin) 20dvh var(--normal-margin);
-    margin: auto;
     display: flex;
     flex-direction: column;
-    max-width: 600px;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--section-gap);
 }
 
-@media (max-width: 500px) {
+.contact-section-container>* {
+    width: 100%;
+    max-width: 640px;
+}
+
+.contact-section-container>p {
+    color: var(--text-dim);
+}
+
+/* Móvil: todo colapsa a una columna por debajo de 768px */
+@media (max-width: 768px) {
+    .topbar {
+        justify-content: center;
+        gap: 0;
+        padding-inline: var(--u);
+        font-size: 0.75rem;
+    }
+
+    .topbar::before {
+        display: none;
+    }
+
+    .topbar-button {
+        padding: var(--u);
+    }
+
     .about-section {
-        padding: 20dvh var(--normal-margin-movile) 20dvh var(--normal-margin-movile);
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
     }
 
-    .contact-section-container {
-        padding: 0 var(--normal-margin-movile) 20dvh var(--normal-margin-movile);
+    .about-section {
+        grid-template-rows: none;
     }
 
-    .normal-padding {
-        padding: var(--normal-margin-movile);
+    .about-section>* {
+        grid-row: auto !important;
     }
 
-    .subtitle-padding {
-        padding: var(--big-margin) var(--normal-margin-movile) var(--normal-margin-movile) var(--normal-margin-movile);
+    .about-section::after {
+        display: none;
     }
 
     .section-dark {
-        padding: var(--big-margin-movile) var(--normal-margin-movile);
-    }
-
-    .big-gap {
-        gap: var(--big-margin-movile);
-    }
-
-    .medium-gap {
-        gap: var(--normal-margin-movile);
-    }
-
-    .codaby-logo {
-        width: 25px;
-        height: 25px;
-    }
-
-    .codaby-text {
-        font-size: 25px;
+        padding: calc(var(--u) * 6) var(--gutter);
     }
 
     .dynamic-card {
-        flex-direction: column-reverse;
-
+        grid-template-columns: minmax(0, 1fr);
+        padding: calc(var(--u) * 2);
     }
 
-    .project-video {
-        width: auto;
+    .codaby-logo {
+        width: 24px;
+        height: 24px;
     }
 
-    .section-container {
-        max-width: 100dvw;
+    .codaby-text {
+        font-size: 1.5rem;
     }
 
     .visible-on-mobile {
@@ -631,66 +697,9 @@ p {
     }
 }
 
-/* Estilos específicos para modo oscuro */
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: var(--dark_overlay_ui);
-        color: var(--light);
-    }
-
-    .background-overlay {
-        background: var(--dark_overlay_ui);
-    }
-
-
-    .topbar {
-        background-color: var(--dark_overlay_ui);
-    }
-
-    .topbar-button {
-        color: var(--light);
-    }
-
-    .topbar-button:hover {
-        background: var(--accent_color_light);
-        color: var(--dark);
-    }
-
-    .positive-suggestion {
-        background-color: rgb(198, 255, 226);
-        color: rgb(7, 75, 41);
-    }
-
-    .outline-button {
-        color: var(--light);
-        border: 2px solid var(--accent_color_light);
-    }
-
-    .outline-button:hover {
-        background: var(--accent_color_light);
-        color: var(--dark);
-        border: 2px solid var(--accent_color_light);
-    }
-
-    .outline-input {
-        background-color: transparent;
-        border: 2px solid var(--accent_color_light);
-        color: var(--light);
-    }
-
-    .outline-input:focus {
-        outline: none;
-        background-color: var(--accent_color_light);
-        color: var(--dark);
-    }
-
-    .solid-button {
-        background-color: var(--accent_color_light);
-        color: var(--dark);
-    }
-
-    .solid-button:hover {
-        background: var(--light);
-        color: var(--dark);
+/* Sin movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
     }
 }
